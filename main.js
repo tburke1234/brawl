@@ -17,7 +17,7 @@ import * as UI from './ui.js';
 import * as N from './net.js';
 import * as snd from './audio.js';
 
-const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, thumbs = matchMedia('(pointer:coarse)').matches;
+const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, thumbs = matchMedia('(pointer:coarse)').matches; const asTouch = () => document.documentElement.classList.add('touch'); if (thumbs) asTouch();
 const lerp = (a, b, k) => a + (b - a) * k, damp = (r, dt) => 1 - Math.exp(-r * dt), clampN = (x, a, b) => Math.max(a, Math.min(b, x)), net = N.net;
 
 // ---------- renderer ----------
@@ -32,7 +32,7 @@ rim.position.set(-3, 5, -7); scene.add(sun, sun.target, hemi, rim);
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
 const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .3, .55, .92);
 composer.addPass(new RenderPass(scene, camera)); composer.addPass(bloom); composer.addPass(new OutputPass());
-let quality = 0;                                    // 0 best; drops by itself on slow machines
+let quality = thumbs ? 1 : 0;                                    // 0 best; drops by itself on slow machines
 function resize() {
   const w = innerWidth, h = innerHeight, pr = Math.min(devicePixelRatio || 1, [1.5, 1, .75, .6][quality]);
   renderer.setPixelRatio(pr); renderer.setSize(w, h, false); composer.setPixelRatio(pr); composer.setSize(w, h);
@@ -170,7 +170,7 @@ function endRound() {
   save(); $('prize').textContent = `+${got.toLocaleString('en-US')} Scrap` + (extra.length ? ` · ${extra.join(' · ')}` : ''); $('overpic').src = M.boss ? won ? M.players[0].pic : UI.bossPic(W.f.at(-1).id) : M.players[won].pic; $('again').textContent = M.kind === 'run' ? run.n ? 'Next rival' : 'Start over' : 'Fight again';
   $('again').hidden = M.kind === 'net' && !net.host; $('over').hidden = false; snd.play('bell', { n: 3 }); ($('again').hidden ? $('tomenu') : $('again')).focus();
 }
-function toMenu() { phase = 'menu'; M = null; document.body.className = 'menu'; $('pause').hidden = true; $('over').hidden = true; paused = false; snd.pauseMusic(true); W.waves = []; W.shots = []; W.props = []; W.stars = []; W.hole = null; beamT = 0; G.hide(); if (net.on) UI.show('online', false); else UI.draw(false); }
+function toMenu() { touch.clear(); phase = 'menu'; M = null; document.body.className = 'menu'; $('pause').hidden = true; $('over').hidden = true; paused = false; snd.pauseMusic(true); W.waves = []; W.shots = []; W.props = []; W.stars = []; W.hole = null; beamT = 0; G.hide(); if (net.on) UI.show('online', false); else UI.draw(false); }
 function setPaused(p) { if (phase !== 'fight' && phase !== 'intro' && p) return; if (M?.kind === 'net') { $('pause').hidden = !p; paused = false; return; } paused = p; $('pause').hidden = !p; snd.pauseMusic(p); if (p) $('resume').focus(); else $('view').focus(); }
 const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2800); };
 
@@ -238,11 +238,19 @@ addEventListener('contextmenu', e => { if (typing()) e.preventDefault(); });
 addEventListener('keyup', e => keys.delete(e.code));
 addEventListener('blur', () => { keys.clear(); touch.clear(); if (typing() && M?.kind !== 'net') setPaused(true); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && typing() && M?.kind !== 'net') setPaused(true); });
-document.querySelectorAll('#touch button').forEach(b => { const n = b.dataset.b; b.addEventListener('pointerdown', e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch { /* fine */ } touch.add(n); tapped.add('touch' + n); }); for (const x of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(x, () => touch.delete(n)); b.addEventListener('contextmenu', e => e.preventDefault()); });
+// Touch: put a thumb anywhere on the left and the stick appears under it, as in Elemental Arena, and round buttons under the right.
+addEventListener('pointerdown', e => { if (e.pointerType === 'touch') asTouch(); }, true);
+document.querySelectorAll('#pad button').forEach(b => { const n = b.dataset.b, off = () => { touch.delete(n); b.classList.remove('down'); }; b.addEventListener('pointerdown', e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch { /* fine */ } touch.add(n); tapped.add('touch' + n); b.classList.add('down'); }); for (const x of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(x, off); b.addEventListener('contextmenu', e => e.preventDefault()); });
+const stick = $('stick'), base = stick.firstElementChild, knob = base.querySelector('i'); let grip = null;
+function push(dx, dy) { const R = base.offsetWidth / 2 || 60, l = Math.hypot(dx, dy) / R, k = l > 1 ? 1 / l : 1, on = { left: dx < -.2 * R, right: dx > .2 * R }; knob.style.transform = `translate(${dx * k * .6}px,${dy * k * .6}px)`; for (const n in on) if (on[n]) { if (!touch.has(n)) { touch.add(n); tapped.add('touch' + n); } } else touch.delete(n); }
+const letGo = () => { grip = null; push(0, 0); base.style.cssText = ''; };
+stick.addEventListener('pointerdown', e => { if (grip) return; e.preventDefault(); try { stick.setPointerCapture(e.pointerId); } catch { /* fine */ } const r = stick.getBoundingClientRect(), R = base.offsetWidth / 2, x = clampN(e.clientX - r.left, R + 6, Math.max(R + 6, r.width - R - 6)), y = clampN(e.clientY - r.top, R + 6, Math.max(R + 6, r.height - R - 6)); grip = { id: e.pointerId, x: x + r.left, y: y + r.top }; base.style.cssText = `left:${x - R}px;top:${y - R}px;bottom:auto`; push(e.clientX - grip.x, e.clientY - grip.y); });
+stick.addEventListener('pointermove', e => { if (grip?.id === e.pointerId) push(e.clientX - grip.x, e.clientY - grip.y); }); for (const x of ['pointerup', 'pointercancel', 'lostpointercapture']) stick.addEventListener(x, e => { if (grip?.id === e.pointerId) letGo(); });
+async function fullscreen() { try { if (document.fullscreenElement) return await document.exitFullscreen(); await document.documentElement.requestFullscreen(); await screen.orientation?.lock?.('landscape'); } catch { /* not offered on this phone */ } }
 function readPlayer(k) {                             // k: 0 for player 1's keys, 1 for player 2's
   const o = {}, alone = !M?.players.some(p => p.ctl === 'p2');
   KEYS.forEach((map, n) => { if (alone || n === k) for (const c in map) if (keys.has(c) || tapped.has(c)) o[map[c]] = true; });
-  if (k === 0) for (const n of ['left', 'right', 'block', ...BUTTONS]) if (touch.has(n) || tapped.has('touch' + n)) o[n] = true;
+  if (k === 0) for (const n of ['left', 'right', 'block', ...BUTTONS]) if (touch.has(n) && (n !== 'punch' || Math.floor(T * 60) % 12 < 6) || tapped.has('touch' + n)) o[n] = true;   // holding punch keeps punching
   let g; try { g = [...(navigator.getGamepads?.() || [])].filter(Boolean)[k]; } catch { /* blocked */ }
   if (g) { const b = n => g.buttons[n]?.pressed, ax = g.axes[0] || 0; if (b(14) || ax < -.4) o.left = true; if (b(15) || ax > .4) o.right = true; if (b(0) || b(12)) o.jump = true; if (b(2)) o.punch = true; if (b(1)) o.kick = true; if (b(5)) o.dodge = true; if (b(3)) o.a1 = true; if (b(4)) o.a2 = true; if (b(6)) o.block = true; if (b(7)) o.a3 = true; }
   return o;
@@ -293,7 +301,7 @@ function buildHud() {
     if (mine(i)) { const g = document.createElement('div'); g.className = 'guide'; g.innerHTML = '<i></i>'.repeat(8); q('.main').append(g); h.guide = g; }
     top.append(el); hud[i] = h; if (!boss && i === 0) { const c = document.createElement('div'); c.id = 'clock'; c.textContent = '99'; top.append(c); }
   });
-  const me = W.f[M.players.findIndex(p => p.ctl === 'p1')]; document.querySelectorAll('#touch [data-b^=a]').forEach((b, n) => { const id = me.r.abilities[n]; b.hidden = !id; if (id) { b.innerHTML = UI.icon(id); b.setAttribute('aria-label', ABILITIES[id].name); } });
+  const me = W.f[M.players.findIndex(p => p.ctl === 'p1')]; document.querySelectorAll('#pad [data-b^=a]').forEach((b, n) => { const id = me.r.abilities[n]; b.hidden = !id; if (id) { b.innerHTML = UI.icon(id); b.setAttribute('aria-label', ABILITIES[id].name); } }); const mineHud = hud[W.f.indexOf(me)]; mineHud?.chips.forEach((c, n) => { const b = document.querySelector(`#pad [data-b=${c.id === 'guard' ? 'block' : c.id === 'dodge' ? 'dodge' : 'a' + (n + 1)}]`); b.querySelectorAll('s').forEach(x => x.remove()); c.b2 = b; b.classList.remove('wait', 'pop1'); b.style.setProperty('--p', 0); c.s2 = b.appendChild(document.createElement('s')); });
 }
 const drawWins = () => { if (!M.boss) hud.forEach((h, i) => { h.wins.innerHTML = [0, 1].map(n => `<i class="${wins[i] > n ? 'won' : ''}"></i>`).join(''); }); };
 const FXN = { burn: 'Burning:bad', slow: 'Slowed:bad', root: 'Stuck:bad', weak: 'Armor melted:bad', magnet: 'Pulled:bad', deflect: 'Deflecting:good', barrier: 'Barrier:good', stance: 'Iron stance:good', repair: 'Repairing:good', overclock: 'Overclocked:good', surge: 'Next hit +70%:good', siphon: 'Draining:good' };
@@ -301,7 +309,7 @@ function tickHud(dt) {
   W.f.forEach((f, i) => {
     const h = hud[i]; if (!h) return; const v = Math.max(0, f.hp / f.max); shown[i] = lerp(shown[i], v, damp(f.state === 'change' ? 3 : 22, dt)); lag[i] = ['hit', 'kneel', 'launch'].includes(f.state) ? lag[i] : lerp(lag[i], v, damp(4, dt));
     h.hp.style.transform = `scaleX(${shown[i]})`; h.lag.style.transform = `scaleX(${Math.max(lag[i], shown[i])})`; const pc = v > 0 ? Math.max(1, Math.round(v * 100)) : 0; if (h.p !== pc) { h.p = pc; h.pct.textContent = pc + '%'; h.bar.classList.toggle('low', pc <= 25); }
-    h.chips.forEach((c, n) => { const guard = c.id === 'guard', dod = c.id === 'dodge', cd = guard ? 0 : dod ? f.dodgeCd : f.cds[n], max = dod ? f.mod.dodge || RULES.dodgeCd : guard ? 1 : abilityOf(f, c.id).cd * (f.mod.cool || 1), off = !guard && !dod && f.silenced > 0, left = off ? Math.ceil(f.silenced / 60) : Math.ceil(cd / 60), k = guard ? 1 - f.guard / f.guardMax : off ? 1 : Math.min(1, cd / max); c.u.style.transform = `scaleY(${k})`; const key = (off ? 'x' : '') + left; if (c.key !== key) { c.key = key; c.d.className = 'chip' + (off ? ' off' : cd > 0 ? '' : ' ready'); c.s.textContent = left > 0 ? left : ''; } });
+    h.chips.forEach((c, n) => { const guard = c.id === 'guard', dod = c.id === 'dodge', cd = guard ? 0 : dod ? f.dodgeCd : f.cds[n], max = dod ? f.mod.dodge || RULES.dodgeCd : guard ? 1 : abilityOf(f, c.id).cd * (f.mod.cool || 1), off = !guard && !dod && f.silenced > 0, left = off ? Math.ceil(f.silenced / 60) : Math.ceil(cd / 60), k = guard ? 1 - f.guard / f.guardMax : off ? 1 : Math.min(1, cd / max); c.u.style.transform = `scaleY(${k})`; if (c.b2) { c.b2.style.setProperty('--p', k.toFixed(3)); const w = left > 0; if (w !== c.b2.classList.contains('wait')) { c.b2.classList.toggle('wait', w); c.b2.classList.toggle('pop1', !w); } } const key = (off ? 'x' : '') + left; if (c.key !== key) { c.key = key; c.d.className = 'chip' + (off ? ' off' : cd > 0 ? '' : ' ready'); c.s.textContent = left > 0 ? left : ''; if (c.s2) c.s2.textContent = c.s.textContent; } });
     if (h.sv !== f.shield) { h.sv = f.shield; h.sh.style.transform = `scaleX(${Math.min(1, f.shield / f.max * 2)})`; } const tags = Object.entries(FXN).filter(([k]) => f.fx[k] > 0).map(([k, t]) => t).join('|'); if (h.tags !== tags) { h.tags = tags; h.fx.innerHTML = tags ? tags.split('|').map(t => { const [a, b] = t.split(':'); return `<span class="${b}">${a}</span>`; }).join('') : ''; }
     if (h.guide) { const at = nextInCombo(W, f) ? f.link + 1 : 0; if (h.g !== at) { h.g = at; [...h.guide.children].forEach((e, n) => { e.className = n < at ? 'done' : ''; }); } }
   });
@@ -324,7 +332,7 @@ let snapT; function snapBuilds() {
 // ---------- menu stage ----------
 let turnBack = false;
 UI.init({
-  muted: () => $('mute').getAttribute('aria-pressed') === 'true', mute, toast, sound: k => { snd.startAudio(); snd.play(k); },
+  muted: () => $('mute').getAttribute('aria-pressed') === 'true', touch: () => document.documentElement.classList.contains('touch'), full: document.documentElement.requestFullscreen ? fullscreen : null, mute, toast, sound: k => { snd.startAudio(); snd.play(k); },
   stage(looks, how, map, back) { if (startMatch.on || phase !== 'menu') return; layout = how; turnBack = !!back; setMap(map).catch(() => {}); setBots(looks).catch(() => toast('A model could not load. Check your connection.')); },
   start(kind) { if (kind === 'net') { const m = plan('net'); guest.go = Date.now() % 1e9; N.send({ go: { n: guest.go, map: m.map, level: m.level, boss: m.boss || null } }); startMatch(m); } else { if (kind === 'run') Object.assign(run, { n: 0, hp: 1 }); startMatch(plan(kind)); } },
   lobby: () => lobby, host: () => join(code(), true), join: c => join(c, false), leave, announce: () => { if (net.on) N.send({ me: card() }); }, snap: snapBuilds,
@@ -343,7 +351,7 @@ function tickCamera(dt) {
     if (layout === 'work') { z = 7; if (wide) sx = -.1; else { sy = .27; z = 11.5; } } else if (layout === 'solo') { if (wide) sx = -.24; else sy = .27; } else if (layout === 'duel') sy = wide ? .12 : .24; else sy = wide ? .06 : .25;
   } else {
     const F = W.f.filter(f => f.state !== 'ko' || !W.live), xs = F.map(f => f.gone ? 0 : f.x), pad = f => .5 * f.size, L = Math.min(...F.map((f, i) => xs[i] - pad(f))), Rr = Math.max(...F.map((f, i) => xs[i] + pad(f))), hi = Math.max(...F.map(f => f.y)), tall = Math.max(...F.map(f => 2.15 * f.size + (f.boss ? f.y : 0)));
-    x = (L + Rr) / 2; z = Math.max(6.6, (Rr - L + 1.9) / 2 / tan / camera.aspect, (tall + 1.5) / 2 / tan * 1.04); z = Math.min(z, 26); const h = Math.max(0, tall - 2.3);
+    x = (L + Rr) / 2; z = Math.max(6.6, (Rr - L + (camera.aspect < 1 ? 1 : 1.9)) / 2 / tan / camera.aspect, (tall + 1.5) / 2 / tan * 1.04); z = Math.min(z, 26); const h = Math.max(0, tall - 2.3);
     y = 1.55 + hi * .35 + (z - 7) * .05 + h * .22; ty = 1.2 + hi * .4 + h * .42; z *= 1 - punchIn * .13;
   }
   const k = damp(menu ? 5 : 8, dt); for (const [n, v] of Object.entries({ x, y, z, ty, sx, sy })) cam[n] = lerp(cam[n], v, k);
