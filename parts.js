@@ -19,7 +19,7 @@ export const LINES = {
   phantom: { name: 'Phantom', price: 6000, text: 'Stealth plating and a spare power line.', head: [4, -20], torso: [9, -40, { power: 1 }], arms: [7, -25], legs: [8, -40, { speed: .06 }] },
   artillery: { name: 'Artillery', price: 6500, text: 'A walking gun platform. Abilities hit harder.', head: [8, 10, { abil: .01 }], torso: [21, 35, { abil: .03 }], arms: [14, 5, { abil: .03 }], legs: [18, 35] },
   reactor: { name: 'Reactor', price: 6500, text: 'Glows in the dark. More power for everything.', head: [6, -10, { power: 1 }], torso: [16, -15, { power: 2 }], arms: [11, -25, { power: 1 }], legs: [13, -5] },
-  titan: { name: 'Titan', price: 7000, text: 'The heaviest frame you can walk in.', head: [12, 50], torso: [30, 125], arms: [21, 50, { punch: 3 }], legs: [25, 85] },
+  titan: { name: 'Titan', price: 7000, text: 'The heaviest frame you can walk in.', head: [12, 50], torso: [30, 100], arms: [21, 50, { punch: 3 }], legs: [25, 85] },
   dino: { name: 'Raptor', price: 7500, text: 'Tail, teeth and claws.', head: [7, 15, { punch: 1 }], torso: [15, 20], arms: [10, -15, { punch: 3 }], legs: [13, -15, { kick: 6 }] },
   royal: { name: 'Sovereign', price: 12000, text: 'Fine parts, finer wiring.', head: [8, 15, { power: 1 }], torso: [18, 40, { power: 1 }], arms: [12, 0, { punch: 2, power: 1 }], legs: [15, 10, { kick: 2 }] },
   // trophies: beat the boss that wears them
@@ -71,15 +71,15 @@ export const BACKS = {
   banner: { name: 'War banner', price: 3000, w: 3, last: .06, text: 'Hit 6% harder when nearly beaten.' },
 };
 export const CORES = {
-  standard: { name: 'Standard cell', price: 0, w: 4, power: 12, text: 'Dependable. No surprises.' },
-  light: { name: 'Light cell', price: 2500, w: 1, power: 10, speed: .04, text: 'Less power, more speed.' },
-  heavy: { name: 'Armored core', price: 3500, w: 8, power: 11, armor: 70, text: 'Wrapped in steel.' },
-  fusion: { name: 'Fusion core', price: 8000, w: 9, power: 16, armor: -50, text: 'The most power, but fragile.' },
-  overdrive: { name: 'Overdrive core', price: 7000, w: 5, power: 12, cool: .12, armor: -90, text: 'Abilities recharge 12% faster.' },
-  blood: { name: 'Siphon core', price: 9000, w: 5, power: 11, siphon: .05, armor: -60, text: 'Heals you for 5% of the damage you deal.' },
-  storm: { name: 'Storm core', price: 7500, w: 5, power: 12, abil: .1, armor: -80, text: 'Abilities hit 10% harder.' },
-  rage: { name: 'Berserk core', price: 8500, w: 6, power: 11, last: .18, text: 'Below 30% health you hit 18% harder.' },
-  guardian: { name: 'Guardian core', price: 6500, w: 7, power: 11, start: 90, text: 'Start each round with a 90-point shield.' },
+  standard: { name: 'Standard cell', price: 0, w: 4, power: 9, text: 'Dependable. No surprises.' },
+  light: { name: 'Light cell', price: 2500, w: 1, power: 7, speed: .04, text: 'Less power, more speed.' },
+  heavy: { name: 'Armored core', price: 3500, w: 8, power: 8, armor: 70, text: 'Wrapped in steel.' },
+  fusion: { name: 'Fusion core', price: 8000, w: 9, power: 13, armor: -50, text: 'The most power, but fragile.' },
+  overdrive: { name: 'Overdrive core', price: 7000, w: 5, power: 9, cool: .12, armor: -90, text: 'Abilities recharge 12% faster.' },
+  blood: { name: 'Siphon core', price: 9000, w: 5, power: 8, siphon: .05, armor: -60, text: 'Heals you for 5% of the damage you deal.' },
+  storm: { name: 'Storm core', price: 7500, w: 5, power: 9, abil: .1, armor: -80, text: 'Abilities hit 10% harder.' },
+  rage: { name: 'Berserk core', price: 8500, w: 6, power: 8, last: .18, text: 'Below 30% health you hit 18% harder.' },
+  guardian: { name: 'Guardian core', price: 6500, w: 7, power: 8, start: 90, text: 'Start each round with a 90-point shield.' },
 };
 export const CHIPS = {
   none: { name: 'Empty', price: 0, pw: 0, text: 'No chip in this socket.' },
@@ -100,7 +100,7 @@ export const CHIPS = {
   leech: { name: 'Leech wiring', price: 6000, pw: 3, siphon: .04, text: 'Heals you for 4% of the damage you deal.' },
   shield: { name: 'Spare shield', price: 4500, pw: 2, start: 80, text: 'Start each round with an 80-point shield.' },
   firewall: { name: 'Firewall', price: 3500, pw: 1, ward: .5, text: 'Slows, burns and shut-downs last half as long.' },
-  magnet: { name: 'Scrap magnet', price: 6000, pw: 1, scrap: .15, text: 'Earn 15% more Scrap with this robot.' },
+  magnet: { name: 'Shock dampers', price: 4000, pw: 1, armor: 25, text: '25 more health for very little power.' },
 };
 // price, power used, group. The rules for each live in data.js and sim.js.
 export const ABIL = {
@@ -136,7 +136,7 @@ export const GEAR = {
   horns: { name: 'Bull horns', price: 4000, w: 2, punch: 1, text: 'Punches hit 1 harder.' },
   spikes: { name: 'Shoulder spikes', price: 4500, w: 3, thorns: .03, text: 'Attackers take 3% of their own damage.' },
   cape: { name: 'Scale cape', price: 5000, w: 2, armor: 20, text: '20 more health.' },
-  crown: { name: 'Crown', price: 10000, w: 1, scrap: .1, text: 'Earn 10% more Scrap with this robot.' },
+  crown: { name: 'Crown', price: 10000, w: 1, last: .03, text: 'Hit 3% harder when nearly beaten.' },
   halo: { name: 'Halo ring', price: 12000, w: 1, cool: .03, text: 'Abilities recharge 3% faster.' },
 };
 // Full paint wraps. The only shop items that never touch stats.
@@ -149,7 +149,7 @@ const OLD = { iron: 'vanguard', volt: 'scout', aegis: 'bastion', jugg: 'titan', 
 /** Turns anything (an old save, a friend's robot) into a valid build. */
 export function tidy(c) {
   c = c && typeof c === 'object' ? c : {}; const p = c.parts || {}, k = c.colors || {}, get = (o, v, d) => own(o, v) ? v : d, line = v => get(LINES, own(OLD, v) ? OLD[v] : v, 'vanguard');
-  const abilities = [...new Set((Array.isArray(c.abilities) ? c.abilities : []).filter(a => own(ABIL, a)))].slice(0, 3); for (const a of ['blade', 'blaster', 'parry']) if (abilities.length < 3 && !abilities.includes(a)) abilities.push(a);
+  const abilities = [...new Set((Array.isArray(c.abilities) ? c.abilities : []).filter(a => own(ABIL, a)))].slice(0, 2); for (const a of ['blade', 'blaster']) if (abilities.length < 2 && !abilities.includes(a)) abilities.push(a);
   const tunes = {}; for (const a of abilities) { const t = c.tunes?.[a]; if (own(TUNES, t) && t !== 'std') tunes[a] = t; }
   const chips = [0, 1, 2].map(i => get(CHIPS, c.chips?.[i], 'none')).map((x, i, l) => x !== 'none' && l.indexOf(x) < i ? 'none' : x);
   return { name: String(c.name || 'My robot').slice(0, 16), parts: { head: line(p.head), torso: line(p.torso), arms: line(p.arms), legs: line(p.legs) }, weapon: get(WEAPONS, c.weapon, 'fist'), off: get(OFFHAND, c.off, 'none'), back: get(BACKS, c.back, 'none'), core: get(CORES, c.core, 'standard'), chips, abilities, tunes,
@@ -173,7 +173,7 @@ export function customRobot(raw) {
 /** A random build that stays within its power, for rivals and for the dice button. mine(kind, id) limits it to things you own. */
 export function randomBuild(random = Math.random, mine = () => true) {
   const pick = (o, kind) => { const k = Object.keys(o).filter(x => mine(kind, x)); return k[Math.floor(random() * k.length)]; }, tries = [];
-  for (let i = 0; i < 40; i++) { const parts = {}, two = [pick(LINES, 'part:torso'), pick(LINES, 'part:arms')]; for (const s in SLOTS) { const l = two[Math.floor(random() * 2)]; parts[s] = random() < .85 && mine('part:' + s, l) ? l : pick(LINES, 'part:' + s); } const ab = Object.keys(ABIL).filter(x => mine('abil', x)).sort(() => random() - .5).slice(0, 3); const col = () => COLORS[Math.floor(random() * COLORS.length)];
+  for (let i = 0; i < 40; i++) { const parts = {}, two = [pick(LINES, 'part:torso'), pick(LINES, 'part:arms')]; for (const s in SLOTS) { const l = two[Math.floor(random() * 2)]; parts[s] = random() < .85 && mine('part:' + s, l) ? l : pick(LINES, 'part:' + s); } const ab = Object.keys(ABIL).filter(x => mine('abil', x)).sort(() => random() - .5).slice(0, 2); const col = () => COLORS[Math.floor(random() * COLORS.length)];
     const c = tidy({ name: NAMES[0][Math.floor(random() * NAMES[0].length)] + ' ' + NAMES[1][Math.floor(random() * NAMES[1].length)], parts, weapon: pick(WEAPONS, 'wpn'), off: pick(OFFHAND, 'off'), back: pick(BACKS, 'back'), core: pick(CORES, 'core'), chips: [pick(CHIPS, 'chip'), pick(CHIPS, 'chip'), pick(CHIPS, 'chip')], abilities: ab, tunes: Object.fromEntries(ab.map(a => [a, Object.keys(TUNES)[Math.floor(random() * 6)]])), gear: random() < .35 ? pick(GEAR, 'gear') : 'none', spark: pick(SPARKS, 'spark'), pat: pick(PATTERNS, 'pat'), fin: pick(FINISHES, 'fin'), colors: { a: col(), b: col(), trim: col(), steel: ['#6d7278', '#3a3f46', '#a9adb3'][i % 3], eye: GLOWS[Math.floor(random() * GLOWS.length)] } });
     if (sheet(c).over === 0) return c; tries.push(c); }
   return { ...tries[0], chips: ['none', 'none', 'none'] };
@@ -192,7 +192,7 @@ export const FIELD = { wpn: 'weapon', off: 'off', back: 'back', gear: 'gear', co
 /** Name, price and description of anything you can own. */
 export function item(kind, id) {
   const o = CATS[kind]?.list; if (!o || !own(o, id)) return null; const v = o[id];
-  if (kind === 'abil') return { kind, id, name: ABILITIES[id].name, price: v[0], text: ABILITIES[id].text + '.', tag: v[2] };
+  if (kind === 'abil') return { kind, id, name: ABILITIES[id].name, price: v[0], text: ABILITIES[id].text + '.', tag: v[2], core5: ['blade', 'blaster', 'power', 'spear', 'parry'].includes(id) };
   if (kind.startsWith('part:')) return { kind, id, name: v.name + ' ' + SLOTS[kind.slice(5)].toLowerCase(), price: v.price, text: v.text, boss: v.boss };
   return { kind, id, name: v.name, price: v.price, text: v.text || 'Looks only.', rarity: v.rarity };
 }
@@ -212,13 +212,13 @@ export function effects(kind, id) {
 }
 /** Everything the 3D view needs to draw a build. */
 export function lookFor(raw) {
-  const c = tidy(raw), p = PATTERNS[c.pat], f = FINISHES[c.fin], k = c.colors; delete c.pic; const { name, core, chips, abilities, tunes, ...build } = c;
-  return { id: 'custom', build, parts: { ...c.parts }, skin: c.skin !== 'none' ? c.skin : undefined, colors: { a: k.a, b: k.b, c: k.trim, trim: k.trim, steel: k.steel, eye: k.eye, gc: k.eye, pat: p.pat, glow: p.glow || 0, rough: f.rough, metal: f.metal, wear: f.wear }, gear: c.gear !== 'none' ? c.gear : undefined };
+  const c = tidy(raw), p = PATTERNS[c.pat], f = FINISHES[c.fin], k = c.colors; delete c.pic; const { name, core, chips, abilities, tunes, spark, ...build } = c; build.spark = spark;
+  return { id: 'custom', build, abilities, parts: { ...c.parts }, skin: c.skin !== 'none' ? c.skin : undefined, colors: { a: k.a, b: k.b, c: k.trim, trim: k.trim, steel: k.steel, eye: k.eye, gc: k.eye, pat: p.pat, glow: p.glow || 0, rough: f.rough, metal: f.metal, wear: f.wear }, gear: c.gear !== 'none' ? c.gear : undefined };
 }
 export const eyeOf = look => look.skin && SKINS[look.skin]?.look.eye || look.colors?.eye || '#ffb45a';
 /** Ready-made robots for the first visit. */
 export const FIRST = [
-  { name: 'Prototype', parts: { head: 'vanguard', torso: 'vanguard', arms: 'vanguard', legs: 'vanguard' }, weapon: 'fist', off: 'none', core: 'standard', abilities: ['blaster', 'blade', 'parry'], colors: { a: '#c8372b', b: '#191b20', trim: '#f2efe6', steel: '#6d7278', eye: '#ffb45a' } },
-  { name: 'Quickshot', parts: { head: 'scout', torso: 'scout', arms: 'scout', legs: 'scout' }, weapon: 'fist', off: 'none', core: 'standard', abilities: ['blaster', 'spear', 'parry'], colors: { a: '#2f63cf', b: '#f2efe6', trim: '#e0b02a', steel: '#3a3f46', eye: '#58c8ff' } },
-  { name: 'Breaker', parts: { head: 'bastion', torso: 'bastion', arms: 'bastion', legs: 'bastion' }, weapon: 'fist', off: 'tower', core: 'standard', abilities: ['power', 'blaster', 'parry'], colors: { a: '#f2efe6', b: '#2a8a86', trim: '#e0782a', steel: '#6d7278', eye: '#6fffe0' } },
+  { name: 'Prototype', parts: { head: 'vanguard', torso: 'vanguard', arms: 'vanguard', legs: 'vanguard' }, weapon: 'fist', off: 'none', core: 'standard', abilities: ['blaster', 'blade'], colors: { a: '#c8372b', b: '#191b20', trim: '#f2efe6', steel: '#6d7278', eye: '#ffb45a' } },
+  { name: 'Quickshot', parts: { head: 'scout', torso: 'scout', arms: 'scout', legs: 'scout' }, weapon: 'fist', off: 'none', core: 'standard', abilities: ['blaster', 'spear'], colors: { a: '#2f63cf', b: '#f2efe6', trim: '#e0b02a', steel: '#3a3f46', eye: '#58c8ff' } },
+  { name: 'Breaker', parts: { head: 'bastion', torso: 'bastion', arms: 'bastion', legs: 'bastion' }, weapon: 'fist', off: 'tower', core: 'standard', abilities: ['power', 'parry'], colors: { a: '#f2efe6', b: '#2a8a86', trim: '#e0782a', steel: '#6d7278', eye: '#6fffe0' } },
 ];

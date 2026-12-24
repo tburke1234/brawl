@@ -4,6 +4,7 @@ import { BUTTONS } from './sim.js';
 const KEYS = ['left', 'right', 'block', ...BUTTONS];
 let room = null, R = null; export const net = { on: false, host: false, code: '', peer: null, ready: false, slot: 0 };
 let heard = () => {}, gone = () => {}, lastSeen = 0;
+export const ONLINE = false;                         // the website edition turns this off: it has no server
 export async function available() { try { room ??= await window.claude?.use('room'); } catch { room = null; } return !!room; }
 export async function open(code, host, onHear, onGone) {
   if (!await available()) throw Error('Online play needs this page opened on claude.ai while signed in.');
@@ -31,7 +32,7 @@ export function readInput(a) {
 export const resetInput = () => { seen = null; was = {}; };
 
 // ---------- the fight, packed small ----------
-const r2 = n => Math.round(n * 1000) / 1000, F = ['hp', 'state', 't', 'face', 'ab', 'silenced', 'rage', 'dodgeCd', 'hitN', 'link', 'linkAt', 'hitStep', 'combo', 'dodgeDir', 'phase', 'dealt', 'stun', 'mark'];
+const r2 = n => Math.round(n * 1000) / 1000, F = ['hp', 'state', 't', 'face', 'ab', 'silenced', 'rage', 'dodgeCd', 'hitN', 'link', 'linkAt', 'hitStep', 'combo', 'dodgeDir', 'phase', 'dealt', 'stun', 'mark', 'took'];
 let log = [], eid = 0;
 export function packWorld(w, events, extra) {
   for (const e of events) if (e.type !== 'swing') log.push([++eid, e]); log = log.slice(-9);

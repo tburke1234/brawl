@@ -19,6 +19,7 @@ export function gadgets(scene, { burst, puff, dot }) {
     shell: (c, a) => { const g = prop('p_rocket', a, c); g?.scale.setScalar(1.5); return g; }, bomb: () => group(mesh(new THREE.IcosahedronGeometry(.17, 0), new THREE.MeshStandardMaterial({ color: '#30343a', metalness: .8, roughness: .4, flatShading: true })), soft('#ff5a1e', .6)), bomblet: () => group(mesh(new THREE.IcosahedronGeometry(.08, 0), hot('#ff7a2a', 2)), soft('#ff7a2a', .4)),
     mine: (c, a) => prop('p_mine', a, '#ff3b30'), turret: (c, a) => prop('p_turret', a, c), drone: (c, a) => { const g = prop('p_drone', a, c); g?.scale.setScalar(1.7); return g; }, orbital: () => new THREE.Group(),
   };
+  for (const k of ['blaster', 'plasma', 'acid', 'disc', 'rail', 'bomb']) { const m = MAKE[k]('#ffffff', '#ffffff'); m.visible = false; scene.add(m); }   // so their shaders are built before the bell
   const live = new Map(), pool = {};
   function draw(list, tag, W, bots, place) {
     const seen = new Set();

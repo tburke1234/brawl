@@ -52,6 +52,7 @@ function startMove(w, f, kind, step) {
   if (f.y === 0) f.face = foe.x >= f.x ? 1 : -1;
   f.move = { kind, step, ...m };
   if (f.r.tempo) { f.move.startup = Math.max(4, Math.round(m.startup * f.r.tempo)); f.move.recovery = Math.round(m.recovery * f.r.tempo); } if (f.r.reach) f.move.reach += f.r.reach;
+  if (kind === 'kick' && step === 6) f.move.startup += 3;
   if (f.boss) { const k = step > 0 ? 1.5 : 2.6 + f.size * .3; f.move.startup = Math.round(m.startup * k); f.move.recovery = Math.round(m.recovery * (step === 2 ? 2.6 : 1.9)); f.move.link += 5; f.move.stun += 16; }
   f.landed = false; f.buf = {};
   if (step <= 0) f.combo = 0;
@@ -86,7 +87,7 @@ export function tryAbility(w, f, n) {
 /** Lands one hit. Returns 'miss', 'blocked' or 'hit'. */
 export function strike(w, a, d, h) {
   if (d.inv > 0 || FLOORED.has(d.state)) return 'miss';
-  const x = d.x - a.face * .25 * d.size, y = d.y + (h.kind === 'kick' ? 1.05 : 1.35) * Math.min(d.size, 1 + (a.size - 1) * .5 + .15);
+  const x = d.x - a.face * .25 * d.size, y = d.y + (h.kind === 'kick' ? 1.5 : 1.38) * Math.min(d.size, 1 + (a.size - 1) * .5 + .15);
   let k = a.rage > 0 ? ABILITIES.rage.boost : 1; const M = a.mod;
   if (h.kind === 'ability') k *= 1 + (M.abil || 0); if (h.step === 7) k *= 1 + (M.finish || 0); if (M.last && a.hp < a.max * .3) k *= 1 + M.last;
   if (a.fx.surge > 0) { k *= 1.7; a.fx.surge = 0; } if (M.opener && a.fresh) k *= 1 + M.opener; a.fresh = false; if (d.fx.weak > 0) k *= 1.2; if (d.fx.stance > 0) k *= .75;
@@ -113,7 +114,7 @@ export function strike(w, a, d, h) {
     return 'blocked';
   }
   const wasStunned = STUNNED.has(d.state), linked = h.step > 0;
-  a.combo++; d.hitN++; d.lastHit = w.frame;
+  a.combo++; d.hitN++; d.lastHit = w.frame; d.took = h.kind;
   const final = h.step === 7, big = !!h.knock || final;
   emit(w, 'hit', { x, y, dmg, i: d.i, by: a.i, big, final, kind: h.kind, step: h.step, ability: h.ability, combo: a.combo });
   w.stop = d.boss ? (big ? 7 : 3) : final ? 13 : big ? 10 : h.step === 6 ? 8 : h.kind === 'kick' ? 5 : 4;

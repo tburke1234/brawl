@@ -7,9 +7,9 @@ export const RULES = { dodgeCd: sec(7), roundTime: 99, winsNeeded: 2, wall: 7, m
 export const ROBOTS = {
   iron: { name: 'Iron Fist', role: 'Balanced', hp: 1800, speed: 1, punch: 25, kick: 35, abilities: ['piston', 'hook'], color: '#b3382c', alt: '#3f6b4a' },
   volt: { name: 'Voltage', role: 'Fast', hp: 1800, speed: 1.4, punch: 15, kick: 35, abilities: ['epunch', 'shock'], color: '#2456c8', alt: '#7a3fb0' },
-  aegis: { name: 'Aegis', role: 'Defender', hp: 1950, speed: .8, punch: 25, kick: 40, launchKick: true, abilities: ['block', 'rebound'], color: '#e6e8ea', alt: '#5d6b78' },
+  aegis: { name: 'Aegis', role: 'Defender', hp: 1950, speed: .8, punch: 25, kick: 55, launchKick: true, abilities: ['block', 'rebound'], color: '#e6e8ea', alt: '#5d6b78' },
   jugg: { name: 'Juggernaut', role: 'Heavy', hp: 2050, speed: .7, punch: 25, kick: 40, abilities: ['quake', 'rage'], color: '#e0a21b', alt: '#8a2f2a' },
-  ronin: { name: 'Ronin', role: 'Swordsman', hp: 1800, speed: 1.2, punch: 25, kick: 35, sword: true, abilities: ['quickdraw', 'crosscut'], color: '#2b3040', alt: '#7c1f2b' },
+  ronin: { name: 'Ronin', role: 'Swordsman', hp: 1800, speed: 1.2, punch: 20, kick: 35, sword: true, abilities: ['quickdraw', 'crosscut'], color: '#2b3040', alt: '#7c1f2b' },
   glad: { name: 'Gladiator', role: 'Advanced', hp: 1900, speed: 1.1, punch: 30, kick: 35, sword: true, abilities: ['heavy', 'onslaught', 'counter'], color: '#b07a35', alt: '#7f8b96' },
 };
 
@@ -66,7 +66,7 @@ export const ABILITIES = {
   mine: { name: 'Mine Layer', text: 'Drops a mine that blows for 75', cd: sec(14), total: 28, at: 12, dmg: 75, range: [1, 5] },
   net: { name: 'Shock Net', text: 'Roots them for 1.6 seconds, 15', cd: sec(20), total: 36, at: 14, dmg: 15, root: 96, range: [1.5, 6] },
   disc: { name: 'Return Disc', text: 'Hits going out and coming back, 40 each', cd: sec(18), total: 34, at: 12, dmg: 40, range: [1.5, 6] },
-  turret: { name: 'Mini Turret', text: 'Fires for 8 seconds, 8 a shot', cd: sec(32), total: 40, at: 18, dmg: 8, range: [1.5, 8] },
+  turret: { name: 'Mini Turret', text: 'Fires for 8 seconds, 7 a shot', cd: sec(32), total: 40, at: 18, dmg: 7, range: [1.5, 8] },
   coolant: { name: 'Coolant Spray', text: 'Slows them for 6 seconds, 40', cd: sec(16), total: 36, at: 12, dmg: 40, reach: 3, slow: 360, range: [0, 2.8] },
   acid: { name: 'Acid Shot', text: 'They take 20% more damage for 7 seconds, 20', cd: sec(22), total: 32, at: 12, dmg: 20, weak: 420, range: [1.5, 7] },
   rocketfist: { name: 'Rocket Fist', text: 'Launches your fist, 70', cd: sec(18), total: 48, at: 18, dmg: 70, range: [1.8, 7] },
@@ -74,7 +74,7 @@ export const ABILITIES = {
   throwback: { name: 'Counter Throw', text: 'Catches a hit and throws them, 80', cd: sec(24), total: 46, dmg: 80 },
   deflect: { name: 'Deflector Field', text: 'Sends shots back for 3 seconds', cd: sec(16), total: 20, at: 6, lasts: 180, range: [2.5, 8] },
   barrier: { name: 'Energy Barrier', text: 'Soaks up 150 damage for 6 seconds', cd: sec(24), total: 24, at: 10, shield: 150, lasts: 360, range: [0, 8] },
-  stance: { name: 'Iron Stance', text: 'No flinching and 25% less damage for 4 seconds', cd: sec(24), total: 22, at: 8, lasts: 240, range: [0, 2.5] },
+  stance: { name: 'Iron Stance', text: 'No flinching and 25% less damage for 4 seconds', cd: sec(28), total: 22, at: 8, lasts: 240, range: [0, 2.5] },
   repair: { name: 'Repair Bots', text: 'Heals 180 over 5 seconds', cd: sec(34), total: 30, at: 14, heal: 180, lasts: 300, range: [2.2, 9], hurt: .75 },
   vent: { name: 'Emergency Vent', text: 'Blasts out of a combo on you, 40', cd: sec(28), total: 26, whenHit: true, dmg: 40 },
   jetdash: { name: 'Jet Dash', text: 'Dash right through them, untouchable', cd: sec(9), total: 20, dash: [2, 17, .24], range: [2, 6] },
@@ -99,13 +99,13 @@ export const ABILITIES = {
   plasma: { name: 'Plasma Orb', text: 'Slow, huge energy ball, 90', cd: sec(20), total: 46, at: 20, dmg: 90, range: [1.8, 7] },
   tesla: { name: 'Tesla Arc', text: 'Lightning for 50, and adds 3 s to their cooldowns', cd: sec(18), total: 40, at: 15, dmg: 50, reach: 4.6, delay: 180, range: [0, 4.3] },
   sonic: { name: 'Sonic Cannon', text: 'Blasts them away and shatters a block, 40', cd: sec(15), total: 40, at: 15, dmg: 40, reach: 3.8, range: [0, 3.4] },
-  drone: { name: 'Attack Drone', text: 'Follows you and shoots for 9 seconds, 8 a shot', cd: sec(28), total: 32, at: 15, dmg: 8, life: 540, range: [0, 9] },
+  drone: { name: 'Attack Drone', text: 'Follows you and shoots for 9 seconds, 7 a shot', cd: sec(28), total: 32, at: 15, dmg: 7, life: 540, range: [0, 9] },
   // boss abilities. cue: when it lands, and whether a jump avoids it (otherwise dodge)
   meteor: { name: 'Meteor Drop', cd: sec(30), total: 118, at: 72, wave: 135, slam: 135, near: 2.2, range: [0, 14], cue: { at: 72, jump: true } },
   stab: { name: 'Stab', cd: sec(25), total: 104, dash: [38, 50, .24], range: [0, 5], hits: [{ at: 40, until: 52, dmg: 120, reach: 2.3, knock: 2 }], cue: { at: 42 } },
   charge: { name: 'Colosseum Charge', cd: sec(28), total: 170, dash: [48, 150, .23], range: [2, 14], hits: [{ at: 48, until: 150, dmg: 130, reach: 1.5, knock: 2.2 }], cue: { at: 54 } },
-  vanish: { name: 'The Vanishing', cd: sec(30), total: 262, at: 196, dmg: 110, range: [0, 14], cue: { at: 196 } },
-  verdict: { name: 'Crushing Verdict', cd: sec(20), total: 118, at: 32, hit: 80, dmg: 130, reach: 1.75, range: [0, 1.7], cue: { at: 32 } },
+  vanish: { name: 'The Vanishing', cd: sec(30), total: 270, at: 204, dmg: 110, range: [0, 14], cue: { at: 204 } },
+  verdict: { name: 'Crushing Verdict', cd: sec(20), total: 118, at: 32, hit: 80, dmg: 100, reach: 1.75, range: [0, 1.7], cue: { at: 32 } },
   slam: { name: 'Hand Slam', cd: sec(6), total: 92, at: 46, dmg: 90, range: [0, 5], cue: { at: 46 } },
   sweep: { name: 'Ground Sweep', cd: sec(9), total: 96, at: 48, dmg: 70, range: [0, 8], cue: { at: 48, jump: true } },
   roar: { name: 'Divine Roar', cd: sec(35), total: 130, at: 58, dmg: 130, range: [0, 14], cue: { at: 58 } },
@@ -116,13 +116,13 @@ export const ABILITIES = {
 export const PARTY = { hp: [1, 1.75, 2.5], shock: sec(4), shockRest: sec(30), heal: .4, revive: .5, daze: 330 };
 export const BOSSES = {
   jugg: { map: 'club', unlock: 'jugg', phases: [
-    { id: 'jugg', build: { parts: { head: 'titan', torso: 'titan', arms: 'titan', legs: 'titan' }, weapon: 'gauntlet', back: 'exhaust', colors: { a: '#e0a21b', b: '#191b20', trim: '#26292e', steel: '#6d7278', eye: '#ff7a1e' }, pat: 'hazard' }, name: 'Juggernaut', hp: 2050, size: 1.05, speed: .7, punch: 25, kick: 40, abilities: ['quake', 'rage'] },
+    { id: 'jugg', name: 'Juggernaut', hp: 2050, size: 1, speed: .7, punch: 25, kick: 40, abilities: ['quake', 'rage'] },
     { id: 'colossus', name: 'Colossus', hp: 2300, size: 1.6, speed: .75, punch: 55, kick: 70, abilities: ['quake', 'rage', 'meteor'], dmg: { quake: { wave: 90, slam: 80 } } }] },
   ronin: { map: 'shrine', unlock: 'ronin', phases: [
-    { id: 'ronin', build: { parts: { head: 'ronan', torso: 'ronan', arms: 'ronan', legs: 'ronan' }, weapon: 'katana', back: 'banner', colors: { a: '#23283a', b: '#7c1f2b', trim: '#a8232c', steel: '#777d88', eye: '#ff3b3b' } }, name: 'Ronin', hp: 2000, size: 1.05, speed: 1.1, punch: 25, kick: 35, sword: true, abilities: ['quickdraw', 'crosscut'] },
-    { id: 'oni', name: 'Oni', hp: 2400, size: 1.6, speed: 1.1, punch: 55, kick: 65, sword: true, abilities: ['quickdraw', 'crosscut', 'stab'], dmg: { quickdraw: { add: 30 }, crosscut: { add: 30 } } }] },
+    { id: 'ronin', name: 'Ronin', hp: 2000, size: 1, speed: 1.1, punch: 20, kick: 35, sword: true, abilities: ['quickdraw', 'crosscut'] },
+    { id: 'oni', name: 'Oni', hp: 2400, size: 1.6, speed: 1.1, punch: 50, kick: 65, sword: true, abilities: ['quickdraw', 'crosscut', 'stab'], dmg: { quickdraw: { add: 30 }, crosscut: { add: 30 } } }] },
   glad: { map: 'boxing', unlock: 'glad', phases: [
-    { id: 'glad', build: { parts: { head: 'royal', torso: 'vanguard', arms: 'bastion', legs: 'royal' }, weapon: 'gladius', off: 'round', colors: { a: '#b07a35', b: '#5a1a1e', trim: '#a32a22', steel: '#8b8880', eye: '#ffd27a' } }, name: 'Gladiator', hp: 2050, size: 1.25, speed: 1, punch: 40, kick: 45, sword: true, abilities: ['heavy', 'onslaught', 'counter'], dmg: { heavy: { add: 10 }, onslaught: { add: 10, range: [0, 6] } } },
+    { id: 'glad', name: 'Gladiator', hp: 2050, size: 1.6, speed: 1, punch: 40, kick: 45, sword: true, abilities: ['heavy', 'onslaught', 'counter'], dmg: { heavy: { add: 10 }, onslaught: { add: 10, range: [0, 6] } } },
     { id: 'champion', name: 'Champion', hp: 2600, size: 2, speed: .85, punch: 70, kick: 75, sword: true, abilities: ['heavy', 'onslaught', 'counter', 'charge'], dmg: { heavy: { add: 40 }, onslaught: { add: 40, range: [0, 6] } } }] },
   tiamat: { map: 'roof', unlock: null, phases: [
     { id: 'tiamat', name: 'Tiamat', hp: 2100, size: 1.25, speed: .6, punch: 45, kick: 100, launchKick: true, abilities: ['vanish', 'verdict'] },
@@ -132,7 +132,7 @@ export const BOSSES = {
 // The basic attacks. Combo hits can be linked `link` frames after they land.
 export const MOVES = {
   punch: { startup: 6, active: 3, recovery: 12, reach: 1.42, stun: 26, link: 6, push: .03 },
-  kick: { startup: 9, active: 3, recovery: 17, reach: 1.62, stun: 29, link: 8, push: .045, missed: 12 },
+  kick: { startup: 11, active: 3, recovery: 18, reach: 1.62, stun: 29, link: 8, push: .045, missed: 12 },
   fly: { startup: 5, active: 30, recovery: 6, reach: 1.45, stun: 24, push: .09 },
 };
 
@@ -155,7 +155,7 @@ export const SKINS = {
   royal: skin('Royal Purple', 'Uncommon', 2500, { a: '#4b1f8a', trim: '#e2b84a', steel: '#c9a24a', rough: .22, metal: .6, eye: '#e9b8ff' }),
   copper: skin('Copperhead', 'Uncommon', 3000, { a: '#b8623a', b: '#5e2c1b', pat: 3, trim: '#2e1a14', steel: '#a87a5a', metal: .9, rough: .32, eye: '#ffd23a' }),
   gold: skin('Gold Standard', 'Rare', 4000, { a: '#e0a52a', trim: '#f4f0e6', steel: '#d8a63c', metal: 1, rough: .2, wear: .3 }),
-  drifter: skin('Drifter', 'Rare', 4300, { a: '#1c2a2c', b: '#c9502a', c: '#e8dcc0', pat: 7, trim: '#e8dcc0', rough: .45, metal: .3, eye: '#ffb070' }),
+  ronin: skin('Ronin', 'Rare', 4300, { a: '#1c2a2c', b: '#c9502a', c: '#e8dcc0', pat: 7, trim: '#e8dcc0', rough: .45, metal: .3, eye: '#ffb070' }),
   overclocked: skin('Overclocked', 'Rare', 4700, { a: '#15201c', pat: 8, glow: 3, gc: '#39ff88', trim: '#1fae5c', rough: .35, eye: '#5dffa0' }),
   nightfall: skin('Nightfall', 'Rare', 5000, { a: '#0e1122', b: '#23305e', pat: 5, glow: 1.2, gc: '#cfe0ff', trim: '#4a5fae', steel: '#3a4160', rough: .25, eye: '#a9c0ff' }),
   volcanic: skin('Volcanic', 'Epic', 6000, { a: '#1c1715', b: '#5a1d0c', pat: 4, glow: 4, gc: '#ff5a14', trim: '#3a2a24', steel: '#3b3431', rough: .75, metal: .2, eye: '#ff7a1e' }),
