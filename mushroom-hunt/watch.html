@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Watch Five Silly Rounds</title>
+<link rel="stylesheet" href="./style.css?v=2">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/jsm/" } }</script>
+</head>
+<body class="watch">
+<div id="hud" hidden><span id="count"></span><span id="time"></span></div><div id="say" hidden></div><div id="card" hidden></div>
+<div id="bar" hidden><button id="view">Through their eyes</button><button id="full">Full screen</button></div>
+<main id="menu">
+  <h1>Watch Five Silly Rounds</h1>
+  <form class="col" id="form" autocomplete="off">
+    <input type="text" id="letters" maxlength="4" placeholder="CODE" aria-label="Code from the headset" autocapitalize="characters" autocorrect="off" spellcheck="false">
+    <button class="big">Watch</button>
+    <small id="note">Ask the player for the four letters on their start page.</small>
+  </form>
+</main>
+<script type="module" src="./watch.js?v=2"></script>
+</body>
+</html>

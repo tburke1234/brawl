@@ -1,0 +1,36 @@
+* { box-sizing: border-box }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #2a1a10; color: #fff6e8; font: 18px/1.4 "Arial Rounded MT Bold", ui-rounded, "Nunito", "Trebuchet MS", system-ui, sans-serif; touch-action: none; -webkit-user-select: none; user-select: none }
+canvas { position: fixed; inset: 0; display: block }
+[hidden] { display: none !important }
+#menu { position: fixed; inset: 0; overflow: auto; touch-action: pan-y; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 22px; padding: 24px 20px; text-align: center }
+.locked #menu, .watch #menu { background: linear-gradient(#1b110a22, #1b110acc), url(assets/cover.jpg) center / cover }
+h1 { margin: 0; font-size: clamp(46px, 9.5vw, 104px); line-height: .92; letter-spacing: -.02em; color: #fff; text-shadow: 0 .05em 0 #d8432a, 0 .11em .25em #1b110a99; transform: rotate(-2deg); text-wrap: balance }
+p { margin: 0; max-width: 30em; text-wrap: balance; text-shadow: 0 1px 5px #1b110a }
+.col { display: flex; flex-direction: column; gap: 12px; width: min(430px, 100%) }
+button, .btn, select, input[type=text] { font: inherit; font-weight: 800; border: 0; border-radius: 18px; min-height: 58px; padding: 12px 22px; width: 100%; color: #2a1a10; background: #fff6e8; text-decoration: none; display: grid; place-content: center; cursor: pointer; box-shadow: 0 5px 0 #0006 }
+button:active, .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #0006 }
+button:focus-visible, .btn:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 4px solid #ffd23a; outline-offset: 3px }
+button:disabled { opacity: .7; cursor: default }
+.big { font-size: clamp(22px, 6.4vw, 30px); min-height: 92px; background: #e8482e; color: #fff; box-shadow: 0 6px 0 #8f2413 }
+.box { background: #1b110ad9; border-radius: 20px; padding: 16px 18px; text-align: left; display: grid; gap: 12px }
+.box label { display: flex; gap: 14px; align-items: center; cursor: pointer }
+.box label input { appearance: none; flex: none; width: 58px; height: 34px; margin: 0; border-radius: 17px; background: #6a5a4c; position: relative; cursor: pointer; transition: background .15s }
+.box label input::after { content: ""; position: absolute; left: 4px; top: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: left .15s }
+.box label input:checked { background: #46b356 } .box label input:checked::after { left: 28px }
+.box small, small { font-size: 15px; color: #e6d6c2 }
+#code { font-size: 54px; letter-spacing: .16em; text-align: center; color: #ffd23a; line-height: 1; padding-left: .16em }
+summary { cursor: pointer; font-weight: 800; padding: 4px 0 }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+#letters { text-align: center; font-size: 40px; letter-spacing: .2em; text-transform: uppercase; min-height: 76px; cursor: text; -webkit-user-select: text; user-select: text }
+#letters::placeholder { color: #b8a792 }
+#hud { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); display: flex; gap: 22px; align-items: center; background: #2a160ce0; border-radius: 22px; padding: 8px 24px; font-weight: 900; font-size: clamp(20px, 3.4vw, 32px); white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums }
+#time { color: #ffd23a } #time.hot { color: #ff7a5a } #time:empty { display: none }
+#say { position: fixed; top: 24%; left: 0; right: 0; text-align: center; font-weight: 900; font-size: clamp(34px, 7vw, 76px); -webkit-text-stroke: .14em #1b120c; paint-order: stroke fill; pointer-events: none; padding: 0 16px; text-wrap: balance }
+#card { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center; pointer-events: none; white-space: pre-line }
+.watch #card { background: #1b110af2 }
+#card .over { color: #ffd23a; font-weight: 800; font-size: clamp(18px, 2.6vw, 28px) } #card .title { font-weight: 900; font-size: clamp(44px, 9vw, 104px); line-height: .95 } #card .text { font-size: clamp(18px, 2.7vw, 30px); color: #ffefd8; text-wrap: balance } #card .foot { color: #b8a792; margin-top: 14px }
+#card.dark .text { font-size: clamp(28px, 5.4vw, 62px); color: #fff; line-height: 1.25 }
+#card .stars i { font-style: normal; font-size: clamp(60px, 12vw, 120px); line-height: 1; color: #4a4038; margin: 0 .06em } #card .stars i.on { color: #ffc61e }
+#jump { display: none; position: fixed; right: 26px; bottom: 34px; width: 92px; height: 92px; border-radius: 50%; background: #fff6e8cc; place-content: center; font-weight: 900; pointer-events: auto }
+.touch.playing #jump { display: grid }
+#bar { position: fixed; right: 14px; bottom: 14px; display: flex; gap: 10px } #bar button { width: auto; min-height: 48px; padding: 8px 18px; font-size: 16px }
