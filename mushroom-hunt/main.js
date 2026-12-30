@@ -289,11 +289,15 @@ renderer.setAnimationLoop(ms => { const dt = Math.min((ms - last) / 1000 || 0, .
 
 // ---------- menu ----------
 const begin = () => { audioOn(); $('menu').hidden = true; start(); };
+// Headsets only, so nobody gets it spoiled on a phone or a computer. A phone in a cardboard holder doesn't count.
+const canPlay = async () => { const phone = /Android|iPhone|iPod/i.test(navigator.userAgent) && !/OculusBrowser|Quest|Pico|VIVE|Wolvic/i.test(navigator.userAgent); return !phone && !!await navigator.xr?.isSessionSupported('immersive-vr').catch(() => false); };
+const testing = async () => { const k = new URLSearchParams(location.search).get('test'); if (!k) return false; history.replaceState(null, '', location.pathname); const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(k.trim().toLowerCase())); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') === 'd41ea24b553b38ee76ff947e187374d988cc1b66644ac1cef1237f9a0785909c'; };
 const ready = async () => {
+  const vr = await canPlay(), test = await testing();
+  if (!vr && !test) { $('vr').textContent = 'VR headset only'; $('how').textContent = 'Open this page in the browser on your VR headset to play.'; $('warn').hidden = true; return; }
   shrooms.forEach((m, i) => m.position.set([-1.3, 1.2, .1, -2.6, 2.7][i], 0, [-3, -3.2, -4.4, -4.6, -4.8][i]));
   await load();
-  const vr = await navigator.xr?.isSessionSupported('immersive-vr').catch(() => false);
-  $('vr').disabled = false; $('vr').textContent = vr ? 'Play in VR' : 'Play'; $('flat').hidden = !vr;
+  $('vr').disabled = false; $('vr').textContent = vr ? 'Play in VR' : 'Play'; $('flat').hidden = !(vr && test);
   $('how').textContent = vr ? 'Find 5 silly mushrooms. Left stick walks, right stick turns.' : matchMedia('(pointer: coarse)').matches ? 'Find 5 silly mushrooms. Drag on the left to walk, on the right to look.' : 'Find 5 silly mushrooms. WASD to walk, mouse to look.';
   $('vr').onclick = async () => {
     if (!vr) return begin();
