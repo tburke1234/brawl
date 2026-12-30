@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Mushroom Hunt VR</title>
+<style>
+  * { box-sizing: border-box }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #8fd3ff; color: #17331a;
+    font: 17px/1.45 ui-rounded, "Arial Rounded MT Bold", "Nunito", system-ui, sans-serif; touch-action: none }
+  canvas { position: fixed; inset: 0; display: block }
+  #menu { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 7vh 20px 20px; text-align: center }
+  h1 { margin: 0; font-size: clamp(44px, 10vw, 96px); line-height: .95; color: #fff; text-shadow: 0 5px 0 #c8321f, 0 9px 22px #0b3a1c66 }
+  #menu p { margin: 14px auto 0; max-width: 30em; font-weight: 600; color: #123b1c; background: #ffffffd9; border-radius: 14px; padding: 8px 16px }
+  .go { display: flex; flex-direction: column; gap: 14px; width: min(420px, 100%) }
+  button { font: inherit; font-weight: 800; border: 0; border-radius: 20px; padding: 18px 24px; min-height: 64px; cursor: pointer; background: #fff; color: #17331a; box-shadow: 0 5px 0 #0b3a1c55 }
+  button:active { transform: translateY(4px); box-shadow: 0 1px 0 #0b3a1c55 }
+  button:focus-visible { outline: 4px solid #ffd84a; outline-offset: 3px }
+  #vr { font-size: 28px; min-height: 92px; background: #e2402b; color: #fff; box-shadow: 0 6px 0 #8f1f11 }
+  button:disabled { opacity: .65; cursor: default }
+  small { font-size: 14px; color: #fff; text-shadow: 0 1px 4px #0b3a1c }
+  [hidden] { display: none !important }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/jsm/" } }</script>
+</head>
+<body>
+<div id="menu">
+  <div><h1>Mushroom Hunt</h1><p id="how">Find 5 silly mushrooms in the forest.</p></div>
+  <div class="go">
+    <button id="vr" disabled>Loading…</button>
+    <button id="flat" hidden>Play on this screen</button>
+    <small>Contains blood, a jump scare and a loud noise.</small>
+  </div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
