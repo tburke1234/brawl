@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kraken Run</title>
+<meta name="description" content="One kraken game, made again and again with more effort each time. Play each version free in your browser.">
+<meta name="theme-color" content="#1b1a38">
+<meta property="og:title" content="Kraken Run">
+<meta property="og:description" content="One kraken game, made again and again with more effort each time.">
+<meta property="og:image" content="https://tburke1234.github.io/brawl/kraken/img/high.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23071a22'/><path d='M3 16c6-10 20-10 26 0-6 10-20 10-26 0z' fill='%23ffb02e'/><path d='M16 8c3 5 3 11 0 16-3-5-3-11 0-16z' fill='%23071a22'/></svg>">
+<style>
+@font-face{font-family:"Grenze Gotisch";src:url(fonts/grenze-gotisch-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--foam:#f6e9d2;--mist:#b9cfcd;--ember:#ffb02e;--flesh:#7c2338;--flesh-lit:#a63a4c;--sucker:#e7ab97;--abyss:#020709;
+  --display:"Grenze Gotisch","Palatino Linotype",Georgia,serif;--body:"Alegreya Sans","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:var(--abyss)}
+body{font:400 20px/1.45 var(--body);color:var(--foam);overflow-x:hidden}
+a{color:inherit}
+
+/* ---- above the water ---- */
+.sky{position:relative;height:clamp(430px,68svh,640px);background:linear-gradient(#1b1a38 0%,#4a2c4f 46%,#b2503f 80%,#f0924a 100%);overflow:hidden;text-align:center;padding:clamp(40px,9svh,90px) 24px 0}
+h1{font:700 clamp(84px,17vw,210px)/.82 var(--display);letter-spacing:-.01em;text-shadow:0 .03em 0 #1b1a3899}
+.sky p{margin:26px auto 0;max-width:24em;font-size:clamp(20px,2.2vw,25px);text-wrap:balance}
+.boat{position:absolute;left:50%;bottom:34px;width:clamp(92px,11vw,132px);margin-left:clamp(-66px,-5.5vw,-46px);transform-origin:50% 90%;animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+.swell{position:absolute;left:-10%;bottom:-1px;width:120%;height:74px}
+.swell.back{bottom:12px;animation:drift 9s ease-in-out infinite alternate}
+.swell.front{animation:drift 7s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+
+/* ---- the descent ---- */
+.deep{position:relative;background:linear-gradient(#14505a 0,#0d3a46 16%,#082630 38%,#04141b 64%,var(--abyss) 88%);padding:clamp(50px,8vw,110px) clamp(18px,5vw,72px) 90px}
+#arm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stops{position:relative;list-style:none;padding:0;max-width:1180px;margin:0 auto;display:grid;gap:clamp(56px,8vw,120px)}
+.stop{width:min(60%,690px)}
+.stop:nth-child(even){justify-self:end}
+.game{display:block;text-decoration:none;border-radius:6px;outline-offset:8px}
+.game:focus-visible{outline:3px solid var(--ember)}
+.shot{display:block;position:relative;overflow:hidden;border-radius:6px;aspect-ratio:16/9;background:#031016;box-shadow:0 26px 60px #000a}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.game:hover img,.game:focus-visible img{transform:scale(1.045)}
+.line,.stop p,.stop h2{position:relative;z-index:1}
+.line{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:16px}
+h2{font:700 clamp(54px,7vw,84px)/.86 var(--display)}
+.stop p{margin-top:12px;max-width:30em;color:var(--mist)}
+.play{flex:none;font-weight:700;font-size:21px;line-height:1;color:#241203;background:var(--ember);padding:16px 26px 17px;border-radius:4px;transition:background .15s,transform .15s}
+.game:hover .play,.game:focus-visible .play{background:#ffd07a;transform:translateY(-2px)}
+.game:active .play{transform:none}
+
+/* ---- not surfaced yet ---- */
+.later .shot{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 60%,#0a2229,#020709 72%);box-shadow:none}
+.later h2{color:#8fa7a6}
+.eyes{width:46%;overflow:visible}
+.eyes g{transform-box:fill-box;transform-origin:center;animation:blink 6.5s infinite}
+.max .eyes{width:66%}
+.max .eyes g{animation-duration:8.5s}
+@keyframes blink{0%,91%,100%{transform:scaleY(1)}95%{transform:scaleY(.04)}}
+footer{position:relative;text-align:center;color:var(--mist);margin-top:clamp(70px,9vw,120px)}
+
+@media(max-width:760px){
+  .stop,.stop:nth-child(even){width:auto;justify-self:stretch}
+  .deep{padding-left:18px;padding-right:18px}
+  h2{font-size:50px}.play{font-size:19px;padding:14px 18px 15px}
+  .stop p{padding-right:34px}
+  body{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){.boat,.swell,.eyes g{animation:none!important}.shot img,.play{transition:none}}
+</style>
+</head>
+<body>
+<header class="sky">
+  <h1>Kraken Run</h1>
+  <p>One game, made again and again. Every step down took more effort.</p>
+  <svg class="swell back" viewBox="0 0 1200 74" preserveAspectRatio="none" aria-hidden="true"><path fill="#7c4650" d="M0 34C100 6 200 6 300 34S500 62 600 34 800 6 900 34s200 28 300 0V74H0z"/></svg>
+  <svg class="boat" viewBox="0 0 132 110" aria-hidden="true"><path d="M68 6v66M68 10l30 44M68 14 34 66" stroke="#20121c" stroke-width="3" fill="none"/><path d="M68 8 50 15l18 8z" fill="#e2432b"/><path d="M40 44h36v30H40z" fill="#f1e2c2"/><path d="M36 38h44v8H36z" fill="#a5311c"/><path d="M47 52h10v10H47zM62 52h10v10H62z" fill="#ffb02e"/><path d="M8 66c30 8 76 8 114-8-4 24-14 40-24 46H30C18 98 10 84 8 66z" fill="#1f5f66"/><path d="M8 66c30 8 76 8 114-8l-2 9C84 82 40 82 10 75z" fill="#f1e2c2"/><path d="M15 88c26 8 66 8 94 0-3 7-7 13-11 16H30c-6-4-11-9-15-16z" fill="#8d2a1b"/></svg>
+  <svg class="swell front" viewBox="0 0 1200 74" preserveAspectRatio="none" aria-hidden="true"><path fill="#14505a" d="M0 40C75 62 150 62 225 40s150-22 225 0 150 22 225 0 150-22 225 0 150 22 300 0V74H0z"/></svg>
+</header>
+
+<main class="deep">
+  <svg id="arm" aria-hidden="true"></svg>
+  <ol class="stops">
+    <li class="stop"><a class="game" href="low/">
+      <span class="shot"><img src="img/low.jpg" width="1280" height="720" alt="The fishing boat in the Low version of Kraken Run"></span>
+      <span class="line"><h2>Low</h2><span class="play">Play Low</span></span>
+      <p>Sink, and your old boat comes back next time as a ghost ship, still holding some of the treasure you lost.</p></a></li>
+    <li class="stop"><a class="game" href="medium/">
+      <span class="shot"><img src="img/medium.jpg" width="1280" height="720" alt="The fishing boat in the Medium version of Kraken Run"></span>
+      <span class="line"><h2>Medium</h2><span class="play">Play Medium</span></span>
+      <p>A cat rides on the cabin roof. Sit close to a lightning strike and your next three cannon shots are supercharged.</p></a></li>
+    <li class="stop"><a class="game" href="high/">
+      <span class="shot"><img src="img/high.jpg" width="1280" height="720" alt="The fishing boat in the High version of Kraken Run"></span>
+      <span class="line"><h2>High</h2><span class="play">Play High</span></span>
+      <p>Barnacle the dog barks at whatever is about to hit you, and lightning can hurt the kraken too.</p></a></li>
+    <li class="stop later">
+      <span class="shot"><svg class="eyes" viewBox="0 0 300 90" aria-hidden="true"><g fill="#b9771c"><path d="M40 52c18-22 48-24 70-4-22 18-52 20-70 4z"/><path d="M260 52c-18-22-48-24-70-4 22 18 52 20 70 4z"/></g></svg></span>
+      <h2 style="margin-top:16px">Extra</h2><p>Still being built.</p></li>
+    <li class="stop later max">
+      <span class="shot"><svg class="eyes" viewBox="0 0 300 90" aria-hidden="true"><g><path fill="#ffb02e" d="M14 54c26-36 74-40 112-6-36 30-84 34-112 6z"/><path fill="#ffb02e" d="M286 54c-26-36-74-40-112-6 36 30 84 34 112 6z"/><path fill="#020709" d="M72 24c9 16 9 34 0 48-9-14-9-32 0-48zM228 24c9 16 9 34 0 48-9-14-9-32 0-48z"/></g></svg></span>
+      <h2 style="margin-top:16px">Max</h2><p>Still being built.</p></li>
+  </ol>
+  <footer>Free to play on a computer or a phone.</footer>
+</main>
+
+<script>
+/* One long arm reaches up from the bottom of the page, weaving between the games. */
+(function(){
+  var svg=document.getElementById('arm'),deep=svg.parentNode,stops=[].slice.call(document.querySelectorAll('.stop'));
+  function draw(){
+    var W=deep.clientWidth,H=deep.clientHeight,small=W<=760,top=small?10:40,n=260,pts=[],i,box=deep.getBoundingClientRect();
+    /* Wide screens: stay on the free side of each game, and cross over behind the next picture.
+       Phones have no free side, so the arm creeps down the right-hand edge instead. */
+    var knots=[{y:top,x:small?W-26:W*.62}];
+    stops.forEach(function(s,k){
+      var r=s.getBoundingClientRect(),pic=s.querySelector('.shot').getBoundingClientRect(),y0=pic.top-box.top+pic.height*.62,y1=r.bottom-box.top;
+      if(small){knots.push({y:y0,x:W-(k%2?2:9)});return}
+      var x=k%2?(r.left-box.left)*.46:W-(W-r.right+box.left)*.46;
+      knots.push({y:y0,x:x},{y:y1,x:x});
+    });
+    knots.push({y:H+80,x:small?W-14:W*.86});
+    function xAt(y){for(var k=0;k<knots.length-1;k++){var a=knots[k],b=knots[k+1];if(y<=b.y){var t=Math.max(0,(y-a.y)/(b.y-a.y));t=t*t*(3-2*t);return a.x+(b.x-a.x)*t}}return W/2}
+    for(i=0;i<=n;i++){var y=top+(H+80-top)*i/n;pts.push([xAt(y),y])}
+    /* round off the bends */
+    for(var pass=0;pass<4;pass++){var xs=pts.map(function(p){return p[0]});for(i=0;i<=n;i++){var sum=0,c0=0;for(var j=-9;j<=9;j++){var q0=Math.min(n,Math.max(0,i+j));sum+=xs[q0];c0++}pts[i][0]=sum/c0}}
+    var max=small?W*.085:Math.min(W*.07,96),L='',R='',S='',M='',next=0,run=0;
+    for(i=0;i<=n;i++){
+      var p=pts[Math.max(0,i-1)],q=pts[Math.min(n,i+1)],dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,u=i/n,w=max*(.05+.95*Math.pow(u,.62)),c=pts[i];
+      if(i)run+=Math.hypot(c[0]-pts[i-1][0],c[1]-pts[i-1][1]);
+      L+=(i?'L':'M')+(c[0]+nx*w).toFixed(1)+' '+(c[1]+ny*w).toFixed(1);
+      R='L'+(c[0]-nx*w).toFixed(1)+' '+(c[1]-ny*w).toFixed(1)+R;
+      M+=(i?'L':'M')+(c[0]-nx*w*.42).toFixed(1)+' '+(c[1]-ny*w*.42).toFixed(1);
+      if(run>=next&&i<n){var sr=w*.3,sx=c[0]+nx*w*.56,sy=c[1]+ny*w*.56,g=Math.atan2(dy,dx)*180/Math.PI;
+        S+='<g transform="translate('+sx.toFixed(1)+' '+sy.toFixed(1)+') rotate('+g.toFixed(1)+')"><ellipse rx="'+sr.toFixed(1)+'" ry="'+(sr*.78).toFixed(1)+'" fill="#e7ab97"/><ellipse rx="'+(sr*.5).toFixed(1)+'" ry="'+(sr*.36).toFixed(1)+'" fill="#5b1729"/></g>';next=run+sr*2.7}
+    }
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    svg.innerHTML='<defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f2f45"/><stop offset=".55" stop-color="#5d1a2e"/><stop offset="1" stop-color="#1d0912"/></linearGradient><linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#aaa"/><stop offset="1" stop-color="#2a2a2a"/></linearGradient><mask id="mk" maskUnits="userSpaceOnUse" x="0" y="0" width="'+W+'" height="'+H+'"><rect width="'+W+'" height="'+H+'" fill="url(#fd)"/></mask></defs><path d="'+L+R+'Z" fill="url(#fl)"/><path d="'+M+'" fill="none" stroke="#c25a63" stroke-opacity=".22" stroke-width="'+(max*.16).toFixed(1)+'" stroke-linecap="round"/><g mask="url(#mk)">'+S+'</g>';
+  }
+  var t;function later(){clearTimeout(t);t=setTimeout(draw,80)}
+  draw();addEventListener('resize',later);addEventListener('load',draw);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>
