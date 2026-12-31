@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kraken Run</title>
-<meta name="description" content="One kraken game, made again and again with more effort each time. Play each version free in your browser.">
+<meta name="description" content="One kraken game, made five times with more effort each time. Play each version free in your browser.">
 <meta name="theme-color" content="#1b1a38">
 <meta property="og:title" content="Kraken Run">
-<meta property="og:description" content="One kraken game, made again and again with more effort each time.">
-<meta property="og:image" content="https://tburke1234.github.io/brawl/kraken/img/high.jpg">
+<meta property="og:description" content="One kraken game, made five times with more effort each time.">
+<meta property="og:image" content="https://tburke1234.github.io/brawl/kraken/img/max.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23071a22'/><path d='M3 16c6-10 20-10 26 0-6 10-20 10-26 0z' fill='%23ffb02e'/><path d='M16 8c3 5 3 11 0 16-3-5-3-11 0-16z' fill='%23071a22'/></svg>">
 <style>
 @font-face{font-family:"Grenze Gotisch";src:url(fonts/grenze-gotisch-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -51,13 +51,9 @@ h2{font:700 clamp(54px,7vw,84px)/.86 var(--display)}
 .game:hover .play,.game:focus-visible .play{background:#ffd07a;transform:translateY(-2px)}
 .game:active .play{transform:none}
 
-/* ---- not surfaced yet ---- */
-.later .shot{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 60%,#0a2229,#020709 72%);box-shadow:none}
-.later h2{color:#8fa7a6}
-.eyes{width:46%;overflow:visible}
-.eyes g{transform-box:fill-box;transform-origin:center;animation:blink 6.5s infinite}
-.max .eyes{width:66%}
-.max .eyes g{animation-duration:8.5s}
+/* ---- the bottom of the sea ---- */
+.eyes{display:block;width:min(62%,340px);margin:0 auto 34px;overflow:visible}
+.eyes g{transform-box:fill-box;transform-origin:center;animation:blink 8.5s infinite}
 @keyframes blink{0%,91%,100%{transform:scaleY(1)}95%{transform:scaleY(.04)}}
 footer{position:relative;text-align:center;color:var(--mist);margin-top:clamp(70px,9vw,120px)}
 
@@ -74,7 +70,7 @@ footer{position:relative;text-align:center;color:var(--mist);margin-top:clamp(70
 <body>
 <header class="sky">
   <h1>Kraken Run</h1>
-  <p>One game, made again and again. Every step down took more effort.</p>
+  <p>One game, made five times. Every step down took more effort.</p>
   <svg class="swell back" viewBox="0 0 1200 74" preserveAspectRatio="none" aria-hidden="true"><path fill="#7c4650" d="M0 34C100 6 200 6 300 34S500 62 600 34 800 6 900 34s200 28 300 0V74H0z"/></svg>
   <svg class="boat" viewBox="0 0 132 110" aria-hidden="true"><path d="M68 6v66M68 10l30 44M68 14 34 66" stroke="#20121c" stroke-width="3" fill="none"/><path d="M68 8 50 15l18 8z" fill="#e2432b"/><path d="M40 44h36v30H40z" fill="#f1e2c2"/><path d="M36 38h44v8H36z" fill="#a5311c"/><path d="M47 52h10v10H47zM62 52h10v10H62z" fill="#ffb02e"/><path d="M8 66c30 8 76 8 114-8-4 24-14 40-24 46H30C18 98 10 84 8 66z" fill="#1f5f66"/><path d="M8 66c30 8 76 8 114-8l-2 9C84 82 40 82 10 75z" fill="#f1e2c2"/><path d="M15 88c26 8 66 8 94 0-3 7-7 13-11 16H30c-6-4-11-9-15-16z" fill="#8d2a1b"/></svg>
   <svg class="swell front" viewBox="0 0 1200 74" preserveAspectRatio="none" aria-hidden="true"><path fill="#14505a" d="M0 40C75 62 150 62 225 40s150-22 225 0 150 22 225 0 150-22 225 0 150 22 300 0V74H0z"/></svg>
@@ -99,11 +95,15 @@ footer{position:relative;text-align:center;color:var(--mist);margin-top:clamp(70
       <span class="shot"><img src="img/extra.jpg" width="1280" height="720" alt="The fishing boat in the Extra version of Kraken Run"></span>
       <span class="line"><h2>Extra</h2><span class="play">Play Extra</span></span>
       <p>Trick the kraken into charging the rocks and it knocks itself silly. Hurt it enough and it gets faster.</p></a></li>
-    <li class="stop later max">
-      <span class="shot"><svg class="eyes" viewBox="0 0 300 90" aria-hidden="true"><g><path fill="#ffb02e" d="M14 54c26-36 74-40 112-6-36 30-84 34-112 6z"/><path fill="#ffb02e" d="M286 54c-26-36-74-40-112-6 36 30 84 34 112 6z"/><path fill="#020709" d="M72 24c9 16 9 34 0 48-9-14-9-32 0-48zM228 24c9 16 9 34 0 48-9-14-9-32 0-48z"/></g></svg></span>
-      <h2 style="margin-top:16px">Max</h2><p>Still being built.</p></li>
+    <li class="stop"><a class="game" href="max/">
+      <span class="shot"><img src="img/max.jpg" width="1280" height="720" alt="The fishing boat in the Max version of Kraken Run"></span>
+      <span class="line"><h2>Max</h2><span class="play">Play Max</span></span>
+      <p>Win or sink, you get a map of the route you sailed and a captain's log of everything that went wrong.</p></a></li>
   </ol>
-  <footer>Free to play on a computer or a phone.</footer>
+  <footer>
+    <svg class="eyes" viewBox="0 0 300 90" aria-hidden="true"><g><path fill="#ffb02e" d="M14 54c26-36 74-40 112-6-36 30-84 34-112 6z"/><path fill="#ffb02e" d="M286 54c-26-36-74-40-112-6 36 30 84 34 112 6z"/><path fill="#020709" d="M72 24c9 16 9 34 0 48-9-14-9-32 0-48zM228 24c9 16 9 34 0 48-9-14-9-32 0-48z"/></g></svg>
+    Free to play on a computer or a phone.
+  </footer>
 </main>
 
 <script>
